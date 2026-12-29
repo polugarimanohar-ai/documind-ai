@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 320" font-family="'Segoe UI',Helvetica,Arial,sans-serif">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+<style>.h{opacity:0;animation:h 5s infinite}@keyframes h{8%,50%{opacity:.55}0%,75%,100%{opacity:0}}
+.s{animation:s 5s linear infinite}@keyframes s{60%,100%{transform:translateY(190px)}}
+@media (prefers-reduced-motion:reduce){.h,.s{animation:none}}</style>
+<rect width="1100" height="320" rx="18" fill="#0b1220"/>
+<text x="60" y="145" font-size="80" font-weight="800" fill="url(#g)">DocuMind AI</text>
+<text x="63" y="196" font-size="26" fill="#e6ecf5">From PDF to readable text, page by page</text>
+<rect x="63" y="222" width="520" height="5" rx="2" fill="url(#g)"/>
+<text x="63" y="262" font-size="18" fill="#94a3c4">A document workspace built with FastAPI and Streamlit</text>
+<rect x="795" y="40" width="255" height="240" rx="10" fill="#e8eef9"/><rect x="820" y="72" width="172" height="9" rx="4" fill="#94a3c4"/><rect class="h" style="animation-delay:0.0s" x="816" y="68" width="180" height="17" rx="4" fill="url(#g)"/><rect x="820" y="100" width="131" height="9" rx="4" fill="#94a3c4"/><rect class="h" style="animation-delay:0.4s" x="816" y="96" width="139" height="17" rx="4" fill="url(#g)"/><rect x="820" y="128" width="184" height="9" rx="4" fill="#94a3c4"/><rect class="h" style="animation-delay:0.8s" x="816" y="124" width="192" height="17" rx="4" fill="url(#g)"/><rect x="820" y="156" width="156" height="9" rx="4" fill="#94a3c4"/><rect class="h" style="animation-delay:1.2s" x="816" y="152" width="164" height="17" rx="4" fill="url(#g)"/><rect x="820" y="184" width="107" height="9" rx="4" fill="#94a3c4"/><rect class="h" style="animation-delay:1.6s" x="816" y="180" width="115" height="17" rx="4" fill="url(#g)"/><rect x="820" y="212" width="176" height="9" rx="4" fill="#94a3c4"/><rect class="h" style="animation-delay:2.0s" x="816" y="208" width="184" height="17" rx="4" fill="url(#g)"/>
+<rect class="s" x="780" y="58" width="285" height="4" rx="2" fill="url(#g)"/></svg>
