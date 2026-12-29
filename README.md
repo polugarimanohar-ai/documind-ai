@@ -1,352 +1,322 @@
- <div align="center">
+<div align="center">
 
-# 📄 DocuMind AI
+<img src="docs/hero.svg" alt="DocuMind AI: from PDF to readable text, page by page" width="100%">
 
-### Intelligent Document Processing Platform
+<p>
+<img src="https://img.shields.io/badge/Python-3.12-3b82f6?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12">
+<img src="https://img.shields.io/badge/FastAPI-REST%20API-06b6d4?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">
+<img src="https://img.shields.io/badge/Streamlit-UI-a855f7?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit">
+<img src="https://img.shields.io/badge/status-work%20in%20progress-f59e0b?style=for-the-badge" alt="Work in progress">
+</p>
 
-**Upload · Extract · Analyze · Export**
-
-A modular PDF processing application built with Python, FastAPI and Streamlit.
-
-![Python](https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge&logo=python)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi)
-![Streamlit](https://img.shields.io/badge/Streamlit-Frontend-FF4B4B?style=for-the-badge&logo=streamlit)
-![Status](https://img.shields.io/badge/Status-Work_in_Progress-orange?style=for-the-badge)
-
-[Features](#-features) • [Architecture](#-architecture) • [Installation](#-run-locally) • [Deployment](#-deploy-to-render) • [Roadmap](#-development-roadmap)
+[Demo](#-demo) · [Features](#-features) · [Screenshots](#-screenshots) · [Architecture](#-architecture) · [Install](#-installation-windows-powershell) · [API](#-api) · [Deploy](#-deploy-to-render) · [Roadmap](#-roadmap)
 
 </div>
 
 ---
 
-## 📌 Overview
+## 📘 Overview
 
-**DocuMind AI** is an intelligent document-processing workspace designed to simplify PDF text extraction and document management.
+DocuMind AI is a PDF document-processing app built with FastAPI and Streamlit. Upload a PDF, extract its embedded text, review it page by page, see document statistics and download the results.
 
-The application uses FastAPI as its backend and Streamlit as its interactive frontend. Users can upload PDF documents, extract embedded text, review content page by page, and download the extracted results.
+> [!IMPORTANT]
+> This project is in development. OCR and AI features are **not implemented yet**. See the [roadmap](#-roadmap).
 
-The project is being developed toward a more advanced AI-powered document intelligence platform with OCR, LLM-based summarization and structured information extraction.
+**Highlights**
 
-## 🖥️ Application Features
+- A Streamlit frontend that talks to a separate FastAPI backend
+- Validation for empty, oversized, non-PDF, corrupted and password-protected files
+- Pages with little or no text are flagged for OCR
+- Automated API and frontend tests with pytest
 
-### 1. Dashboard
-- Monitor documents processed.
-- Track pages processed.
-- View extracted character counts.
-- Identify pages flagged for OCR review.
+## 🎬 Demo
 
-### 2. PDF Extraction
-- Upload PDF documents.
-- Validate uploaded files.
-- Extract embedded PDF text using PyMuPDF.
-- Display extraction results and document statistics.
+<div align="center">
+<img src="docs/demo.gif" alt="Animated walkthrough of the dashboard, upload, results, text viewer and history" width="100%">
+</div>
 
-### 3. Document Viewer
-- View extracted text page by page.
-- Expand individual page sections.
-- Copy extracted text.
-- Download extracted text.
+## ✨ Features
 
-### 4. Document History
-- Search documents by filename.
-- Filter extraction status.
-- Review previously processed documents.
-- Download TXT and JSON results.
-- Maintain up to 25 recent documents in the current Streamlit session.
+<table>
+<tr>
+<td width="33%" valign="top"><h3>📊 Dashboard</h3>Documents, pages, pages flagged for OCR and characters, plus daily activity and recent documents.</td>
+<td width="33%" valign="top"><h3>📤 PDF upload</h3>Upload a PDF of up to 10 MB. The API validates it again on the server.</td>
+<td width="33%" valign="top"><h3>🔎 Text extraction</h3>PyMuPDF reads the text embedded in each page.</td>
+</tr>
+<tr>
+<td valign="top"><h3>📄 Page viewer</h3>Expand any page to read or copy its text.</td>
+<td valign="top"><h3>🗂️ Session history</h3>Search by filename and filter by extraction status.</td>
+<td valign="top"><h3>💾 Export</h3>Download TXT after extraction, or TXT and JSON from History.</td>
+</tr>
+</table>
 
-### 5. FastAPI Backend
-- REST API for document extraction.
-- PDF file validation.
-- Structured JSON responses.
-- Error handling for invalid and unsupported documents.
+## 📸 Screenshots
 
-## 🏗️ Architecture
+### Dashboard
+
+<div align="center">
+<img src="docs/screenshots/dashboard.png" width="90%" alt="Dashboard with four statistics cards before any document is processed">
+<p><em>A new session. After you process a PDF, the dashboard adds an activity chart and recent documents.</em></p>
+</div>
+
+<!-- Add docs/screenshots/dashboard-overview.png, then remove these comment marks.
+<div align="center">
+<img src="docs/screenshots/dashboard-overview.png" width="90%" alt="Dashboard with statistics, activity chart and recent documents">
+<p><em>Session statistics after processing documents.</em></p>
+</div>
+-->
+
+### PDF extraction
+
+**1. Choose a PDF**
+
+<div align="center">
+<img src="docs/screenshots/pdf-upload.png" width="90%" alt="PDF upload form on the Extract page">
+</div>
+
+**2. Check the results**
+
+<div align="center">
+<img src="docs/screenshots/extraction-results.png" width="90%" alt="Successful extraction of an 8 page PDF with 9,097 characters">
+</div>
+
+**3. Read the text page by page**
+
+<div align="center">
+<img src="docs/screenshots/extracted-text.png" width="90%" alt="Text viewer showing the extracted text of page 1">
+</div>
+
+### History and export
+
+<div align="center">
+<img src="docs/screenshots/document-history.png" width="90%" alt="Document history with search, status filter and TXT and JSON download buttons">
+<p><em>Find a processed document, then download it as TXT or JSON.</em></p>
+</div>
+
+<!-- Add docs/screenshots/document-export.png, then remove these comment marks.
+<div align="center">
+<img src="docs/screenshots/document-export.png" width="90%" alt="TXT and JSON export options">
+</div>
+-->
+
+## 🧩 Architecture
 
 ```mermaid
 flowchart TD
-    A[User] --> B[Streamlit Frontend]
-    B --> C[API Client]
-    C --> D[FastAPI Backend]
-    D --> E[PDF Validation]
-    E --> F[PyMuPDF Extraction]
-    F --> G[Page-wise Text Processing]
-    G --> H[JSON Response]
-    H --> I[Streamlit Results]
-    I --> J[TXT Export]
-    I --> K[JSON Export]
+    U([User]) --> S[Streamlit frontend]
+    S --> C[API client - HTTPX]
+    C -->|POST /api/extract| F[FastAPI backend]
+    F --> V[PDF validation]
+    V --> P[PyMuPDF extraction]
+    P --> T[Page-wise text processing]
+    T --> J[Structured JSON response]
+    J --> R[Streamlit results]
+    R --> E[/TXT or JSON export/]
+
+    classDef ui fill:#6d28d9,stroke:#c4b5fd,color:#fff
+    classDef api fill:#0e7490,stroke:#67e8f9,color:#fff
+    class S,C,R,E ui
+    class F,V,P,T,J api
 ```
 
-### Technology Stack
+### Document-processing workflow
 
-| Technology | Purpose |
+```mermaid
+flowchart LR
+    A([Upload]) --> B{Empty?}
+    B -->|Yes| X1[400]
+    B -->|No| C{Over 10 MB?}
+    C -->|Yes| X2[413]
+    C -->|No| D{PDF header?}
+    D -->|No| X3[415]
+    D -->|Yes| E{Readable, unlocked, 1 to 50 pages?}
+    E -->|No| X4[422]
+    E -->|Yes| G[Extract each page]
+    G --> H{Under 20 characters?}
+    H -->|Yes| I[Flag for OCR]
+    H -->|No| K[Keep text]
+    I --> L([JSON result])
+    K --> L
+```
+
+## 🧰 Technology stack
+
+| Layer | Tools |
 |---|---|
-| Python | Core programming |
-| FastAPI | Backend REST API |
-| Streamlit | Interactive frontend |
-| PyMuPDF | PDF text extraction |
-| Pydantic | Data validation |
-| HTTPX | API communication |
-| Pandas | Dashboard data processing |
-| Uvicorn | ASGI server |
-| Pytest | Automated testing |
-| Render | Cloud deployment |
+| Language | Python 3.12 |
+| Backend | FastAPI, Uvicorn, Pydantic |
+| Frontend | Streamlit, Pandas |
+| PDF processing | PyMuPDF |
+| HTTP client | HTTPX |
+| Testing | Pytest, Streamlit AppTest |
+| Hosting configuration | Render |
 
-## 📂 Project Structure
+## 📁 Project structure
 
 ```text
 documind-ai/
-│
-├── app/
-│   ├── config.py
-│   ├── main.py
-│   ├── schemas.py
+├── app/                  # FastAPI backend
+│   ├── main.py           # Routes
+│   ├── config.py         # Processing limits
+│   ├── schemas.py        # Pydantic models
 │   └── services/
 │       └── pdf_extractor.py
-│
-├── app_pages/
-│   ├── dashboard.py
-│   ├── extract.py
-│   └── history.py
-│
-├── ui/
-│   ├── api_client.py
-│   └── document_utils.py
-│
-├── tests/
-│   ├── test_api.py
-│   └── test_frontend.py
-│
-├── .streamlit/
-│   └── config.toml
-│
-├── streamlit_app.py
-├── requirements.txt
-├── pytest.ini
+├── app_pages/            # Dashboard, Extract and History pages
+├── ui/                   # API client and export helpers
+├── tests/                # API and frontend tests
+├── docs/                 # README images
+├── .streamlit/config.toml
+├── streamlit_app.py      # Frontend entry point
 ├── render.yaml
-├── .python-version
-├── .gitignore
-└── README.md
+├── requirements.txt
+└── pytest.ini
 ```
 
-## ⚙️ Run Locally
+## 🚀 Installation (Windows PowerShell)
 
-### Prerequisites
-
-- Python 3.11 or newer.
-- Git.
-- Visual Studio Code (recommended).
-
-### Step 1: Clone the repository
-
-```bash
+```powershell
 git clone https://github.com/polugarimanohar-ai/documind-ai.git
 cd documind-ai
-```
-
-### Step 2: Create a virtual environment
-
-Windows PowerShell:
-
-```powershell
 py -3.12 -m venv .venv
-```
-
-### Step 3: Install dependencies
-
-```powershell
-.venv\Scripts\python.exe -m pip install --upgrade pip
-
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### Step 4: Start the FastAPI backend
-
-Open the first terminal:
+### Start the FastAPI backend
 
 ```powershell
 .venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
-Backend URL:
+API docs: http://127.0.0.1:8000/docs
 
-`http://127.0.0.1:8000`
+### Start the Streamlit frontend
 
-Interactive API documentation:
-
-`http://127.0.0.1:8000/docs`
-
-### Step 5: Start the Streamlit frontend
-
-Open a second terminal:
+In a second terminal, from the project folder:
 
 ```powershell
 .venv\Scripts\python.exe -m streamlit run streamlit_app.py
 ```
 
-Open the application:
+Application: http://localhost:8501
 
-**http://localhost:8501**
+### Configuration
 
-If the API runs at a different address, configure `DOCUMIND_API_URL` before starting Streamlit.
+The frontend calls `http://127.0.0.1:8000` by default. To use another API address, set `DOCUMIND_API_URL` before starting Streamlit:
 
-## 🔌 API Endpoints
+```powershell
+$env:DOCUMIND_API_URL = "https://your-api.example.com"
+```
+
+## 🔌 API
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | API documentation redirect |
-| GET | `/health` | Backend health check |
-| POST | `/api/extract` | Upload PDF and extract text |
+| `GET` | `/` | Redirects to `/docs` |
+| `GET` | `/health` | Health check |
+| `POST` | `/api/extract` | Extracts text from a PDF sent as the `file` field |
 
-### Example API request
-
-```bash
-curl -X POST "http://127.0.0.1:8000/api/extract" \
--F "file=@sample.pdf"
+```powershell
+curl.exe http://127.0.0.1:8000/health
+curl.exe -F "file=@sample.pdf" http://127.0.0.1:8000/api/extract
 ```
 
-The extraction endpoint returns structured JSON containing document information and page-wise extracted text.
+Example response:
 
-## 📊 Processing Limits
+```json
+{
+  "filename": "sample.pdf",
+  "page_count": 1,
+  "needs_ocr": false,
+  "pages": [
+    { "page_number": 1, "text": "Invoice number INV-1001", "needs_ocr": false }
+  ]
+}
+```
 
-| Parameter | Current limit |
-|---|---|
-| Maximum PDF upload size | 10 MB |
-| Maximum PDF pages | 50 |
-| OCR review threshold | Fewer than 20 extracted characters per page |
-| Session document history | 25 documents |
+## 📏 Processing limits
 
-**Note:** Pages flagged for OCR review are identified using extracted-text length. The application does not currently perform OCR.
+| Limit | Value | If exceeded or invalid |
+|---|---|---|
+| File size | 10 MB | HTTP 413 |
+| Page count | 1 to 50 | HTTP 422 |
+| File type | PDF | HTTP 415 |
+| Empty file | Not accepted | HTTP 400 |
+| Corrupted or password-protected | Not accepted | HTTP 422 |
+| OCR flag | Fewer than 20 characters on a page | Page is flagged |
+| Session history | 25 recent documents | Oldest is dropped |
+| Frontend request timeout | 120 seconds | An error is shown |
 
 ## 🧪 Testing
-
-Run the automated test suite:
 
 ```powershell
 .venv\Scripts\python.exe -m pytest -v
 ```
 
-The repository includes tests for:
-
-- API health checks.
-- PDF upload and extraction.
-- Invalid and corrupted PDF handling.
-- Empty and oversized file validation.
-- Password-protected PDFs.
-- Maximum page-count validation.
-- Frontend rendering.
-- API-client error handling.
+The tests cover API validation and extraction, the Streamlit pages and the API client's error handling.
 
 ## ☁️ Deploy to Render
 
-The repository includes a `render.yaml` configuration defining two separate services:
+`render.yaml` defines two web services on the free plan in Singapore:
 
-| Service | Technology |
-|---|---|
-| Backend | FastAPI |
-| Frontend | Streamlit |
+| Service | Purpose | Health check |
+|---|---|---|
+| `document-extraction-api` | FastAPI backend | `/health` |
+| `document-extraction-frontend` | Streamlit frontend | `/_stcore/health` |
 
-### Deployment instructions
+1. Push the repository to GitHub.
+2. In Render, create a new **Blueprint** and connect the repository.
+3. Set `DOCUMIND_API_URL` on the frontend to the API service's HTTPS URL.
+4. If you added the URL after the first deploy, redeploy the frontend.
 
-1. Push your project to GitHub.
-2. Sign in to [Render](https://render.com/).
-3. Create a new Blueprint.
-4. Connect your GitHub repository.
-5. Deploy the services defined in `render.yaml`.
-6. Copy the public HTTPS URL of the backend.
-7. Set `DOCUMIND_API_URL` in the frontend service's Environment settings.
-8. Redeploy the frontend.
-9. Test PDF extraction through the deployed application.
+Free services sleep when idle, so the first request can be slow. This setup is meant for demos.
 
-**Deployment information:**
+## 🔒 Data storage and privacy
 
-- Region: Singapore.
-- Plan: Render Free.
-- Services: Separate frontend and backend.
-- Free services may spin down after 15 minutes without traffic and take approximately a minute to wake.
+- History and extracted text are held only in the current Streamlit session. There is no database.
+- The app does not deliberately save uploaded PDFs, though the web framework may use temporary files.
+- When hosted, documents are sent to the server that runs the app.
+- There is no authentication or rate limiting. **Do not upload confidential documents to a public deployment.**
 
-These services are intended for demonstration and development, not production workloads.
+## ✅ Completed
 
-## 💾 Data Storage and Privacy
+- [x] PDF upload and validation
+- [x] Embedded text extraction and OCR flagging
+- [x] Dashboard and page-wise viewer
+- [x] Session history with search and filter
+- [x] TXT and JSON export
+- [x] REST API and automated tests
+- [x] Render configuration
 
-Document history and extracted text are currently maintained in the active Streamlit session.
+## 🧭 Roadmap
 
-- No persistent database is currently implemented.
-- History is limited to 25 recent documents per session.
-- Data is not shared between separate sessions.
-- History is not preserved after the session ends or the service restarts.
-
-Do not upload confidential documents to a public deployment without reviewing its security and data-handling arrangements.
-
----
-
-## 🚀 Development Roadmap
-
-DocuMind AI is actively being developed.
-
-### Completed
-
-- [x] PDF upload and validation.
-- [x] Embedded PDF text extraction.
-- [x] FastAPI backend.
-- [x] Streamlit dashboard.
-- [x] Document extraction interface.
-- [x] Page-wise text viewer.
-- [x] TXT and JSON exports.
-- [x] Session-based document history.
-- [x] API and frontend tests.
-- [x] Render deployment configuration.
-
-### Upcoming Features
-
-- [ ] OCR for scanned PDFs and images using PaddleOCR.
-- [ ] Groq LLM integration.
-- [ ] AI-powered document summarization.
-- [ ] Automatic document classification.
-- [ ] Structured information extraction.
-- [ ] Pydantic-based AI output validation.
-- [ ] Extraction quality and confidence indicators.
-- [ ] Persistent document history using SQLite.
-- [ ] PDF report generation.
-- [ ] Docker containerization.
+- [ ] OCR with PaddleOCR, including image uploads
+- [ ] Structured AI extraction with Groq
+- [ ] AI document summaries
+- [ ] Extraction validation and confidence indicators
+- [ ] Persistent document history
+- [ ] PDF export
+- [ ] Docker
 
 ## 🤝 Contributing
 
-Suggestions, improvements and contributions are welcome.
+1. Fork the repository and create a branch.
+2. Make your change and add tests for it.
+3. Run `pytest` and open a pull request describing the change.
 
-1. Fork the repository.
-2. Create a feature branch.
-3. Implement your changes.
-4. Add appropriate tests.
-5. Submit a pull request.
-
-## 👨‍💻 Author
+## 👨‍💻 Developer
 
 <div align="center">
 
 ### Polugari Manohar
 
-**AI/ML Engineer | Generative AI | Agentic AI | Python Developer**
+AI/ML Engineer | Generative AI | Agentic AI | Python Developer
 
-[![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github)](https://github.com/polugarimanohar-ai)
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/polugari-manohar-2995a328b/)
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-6C63FF?style=for-the-badge)](https://polugarimanohar-ai.github.io/)
+<a href="https://github.com/polugarimanohar-ai"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
+<a href="https://www.linkedin.com/in/polugari-manohar-2995a328b/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"></a>
+<a href="https://polugarimanohar-ai.github.io/"><img src="https://img.shields.io/badge/Portfolio-7c3aed?style=for-the-badge" alt="Portfolio"></a>
 
 </div>
 
 ## 📄 License
 
-A license has not yet been selected for this project. Add a `LICENSE` file before distributing the repository as open-source software.
-
----
-
-<div align="center">
-
-**DocuMind AI**
-
-*Making document processing smarter, simpler and more accessible.*
-
-⭐ If you find this project interesting, consider starring the repository.
-
-</div>
+This repository does not include a license file yet, so no reuse license is granted. PyMuPDF has its own [licensing terms](https://pymupdf.readthedocs.io/en/latest/about.html#license-and-copyright).
